@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Vest NQ Scalper Pro — Shadow Trade Journal & Audit Logs</title>
+  <link rel="stylesheet" href="journal.css" />
+</head>
+<body>
+  <div class="page">
+    <header class="header">
+      <div class="brand-area">
+        <div class="logo-ring"></div>
+        <div>
+          <h1>VEST SCALPER PRO — SHADOW JOURNAL</h1>
+          <div class="sub">Multi-Asset Forward Test (NQ &bull; ES &bull; GC &bull; SI &bull; BTC &bull; ETH &bull; HYPE &bull; SOL) &bull; Prop Evaluation Audit</div>
+        </div>
+      </div>
+      <div class="header-controls">
+        <label class="pill-toggle" title="Auto-open shadow trades on live B+ or higher signals">
+          <input type="checkbox" id="shadowEnabled" />
+          <span id="shadowStatusText">Shadow Mode: ON</span>
+        </label>
+        <select id="shadowMinGrade" title="Minimum grade for auto shadow trades">
+          <option value="A+">Min: A+ (85+)</option>
+          <option value="A">Min: A (75+)</option>
+          <option value="B+">Min: B+ (65+)</option>
+          <option value="B">Min: B (55+)</option>
+        </select>
+        <select id="shadowScaleMode" title="Position management style">
+          <option value="partial_be">50% @ TP1 (1.5R) + BE Trail</option>
+          <option value="tp1_full">100% @ TP1 (1.5R)</option>
+          <option value="tp2_full">100% @ TP2 (2.8R)</option>
+        </select>
+        <button class="btn primary" id="replayBtn" title="Replay the loaded chart and replace the previous replay for that market">▶ Replay Loaded Session</button>
+        <button class="btn" id="exportCsvBtn">↓ Export CSV</button>
+        <button class="btn" id="exportJsonBtn">↓ JSON</button>
+        <button class="btn danger" id="clearReplayBtn">Clear Replay</button>
+        <button class="btn danger" id="resetLiveBtn">Reset Live</button>
+      </div>
+    </header>
+
+    <section class="mode-tabs">
+      <div class="tab-group" id="modeTabs">
+        <button class="tab active" data-mode="ALL">All Shadow Trades</button>
+        <button class="tab" data-mode="LIVE">Live Forward-Test Only</button>
+        <button class="tab" data-mode="REPLAY">Session Replay Audit</button>
+      </div>
+      <div class="prop-status-wrap">
+        <span class="prop-label">Vest Prop Guardrail:</span>
+        <span class="prop-badge safe" id="propStatusBadge">SAFE</span>
+        <span class="prop-detail" id="propStatusDetail">Worst Day: $0 / $1,500 DLL &bull; Max Static DD: $0 / $3,000</span>
+      </div>
+    </section>
+
+    <section class="kpi-grid" id="kpiGrid">
+      <div class="kpi-card">
+        <div class="kpi-label">Shadow Equity</div>
+        <div class="kpi-val" id="kpiEquity">$50,000.00</div>
+        <div class="kpi-sub" id="kpiNetPnl">+$0.00 (0.00%)</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Win Rate</div>
+        <div class="kpi-val" id="kpiWinRate">--</div>
+        <div class="kpi-sub" id="kpiWlCounts">0W &bull; 0L &bull; 0BE</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Profit Factor</div>
+        <div class="kpi-val" id="kpiPf">0.00</div>
+        <div class="kpi-sub" id="kpiFees">Fees: $0.00</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Total / Avg R</div>
+        <div class="kpi-val" id="kpiTotalR">0.00R</div>
+        <div class="kpi-sub" id="kpiAvgR">Expectancy: 0.00R / trade</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Avg MFE vs MAE</div>
+        <div class="kpi-val" id="kpiMfeMae">0 / 0 pt</div>
+        <div class="kpi-sub" id="kpiStreaks">Best: 0W &bull; Worst: 0L</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Open Shadow</div>
+        <div class="kpi-val" id="kpiOpenCount">0</div>
+        <div class="kpi-sub" id="kpiFloating">Floating: $0.00</div>
+      </div>
+    </section>
+
+    <section class="charts-row">
+      <div class="panel equity-panel">
+        <div class="panel-header">
+          <h2>Shadow Account Equity Curve</h2>
+          <span class="hint" id="curveHint">Static DD Floor &amp; Profit Target plotted</span>
+        </div>
+        <div class="canvas-wrap">
+          <canvas id="equityCanvas"></canvas>
+        </div>
+      </div>
+
+      <div class="panel breakdown-panel">
+        <div class="panel-header">
+          <h2>Performance Breakdown</h2>
+          <div class="mini-tabs" id="breakdownTabs">
+            <button class="mini-tab active" data-bd="symbol">Market</button>
+            <button class="mini-tab" data-bd="playbook">Playbook</button>
+            <button class="mini-tab" data-bd="preset">NQ Preset</button>
+            <button class="mini-tab" data-bd="confluence">SMT ⚡</button>
+            <button class="mini-tab" data-bd="grade">Grade</button>
+            <button class="mini-tab" data-bd="session">Session</button>
+          </div>
+        </div>
+        <div class="table-scroll">
+          <table class="mini-table">
+            <thead>
+              <tr>
+                <th>Segment</th>
+                <th>Trades</th>
+                <th>Win%</th>
+                <th>PF</th>
+                <th>Avg R</th>
+                <th>Net $</th>
+              </tr>
+            </thead>
+            <tbody id="breakdownBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel" id="scannerComparison">
+      <div class="panel-header"><h2>5m shadow scanner · forward test</h2></div>
+      <p id="scannerPeriod"></p>
+      <div class="table-scroll"><table class="mini-table">
+        <thead><tr><th>Rules</th><th>Closed</th><th>Open</th><th>Win %</th><th>Net closed</th><th>Floating</th><th>Avg net R</th><th>Peak drawdown</th></tr></thead>
+        <tbody id="scannerRows"></tbody>
+      </table></div>
+      <p id="scannerCoin"></p>
+    </section>
+
+    <section class="panel" id="presetSection">
+      <div class="panel-header"><h2>NQ preset forward comparison</h2></div>
+      <p>Independent paper accounts on the same NQ chart feed. Drawdown uses closed trades, measured from the previous equity peak. The 15-minute opening range runs on 1m, 3m, 5m and 15m charts.</p>
+      <div class="table-scroll"><table class="mini-table">
+        <thead><tr><th>Preset</th><th>Timeframe</th><th>Open</th><th>Closed</th><th>Avg net R</th><th>Max drawdown</th></tr></thead>
+        <tbody id="presetResults"></tbody>
+      </table></div>
+      <details><summary>Preset trade and skip logs</summary><div class="log-console" id="presetLogs"></div></details>
+    </section>
+
+    <section class="panel" id="openSection" style="display:none;">
+      <div class="panel-header">
+        <h2>Active Shadow Positions (Live Mark-to-Market)</h2>
+      </div>
+      <div class="open-grid" id="openGrid"></div>
+    </section>
+
+    <section class="panel">
+      <div class="panel-header">
+        <h2>Shadow Trade Journal</h2>
+        <div class="filters">
+          <select id="filterSymbol">
+            <option value="ALL">All Markets</option>
+            <option value="NQ">NQ-PERP</option>
+            <option value="ES">ES-PERP</option>
+            <option value="GC">GC-PERP</option>
+            <option value="BTC">BTC-PERP</option>
+            <option value="ETH">ETH-PERP</option>
+            <option value="SI">SI-PERP</option>
+            <option value="SOL">SOL-PERP</option>
+            <option value="HYPE">HYPE-PERP</option>
+          </select>
+          <select id="filterGrade">
+            <option value="ALL">All Grades</option>
+            <option value="A+">A+ Only</option>
+            <option value="A">A Only</option>
+            <option value="B+">B+ Only</option>
+            <option value="B">B Only</option>
+          </select>
+          <select id="filterDir">
+            <option value="ALL">Long &amp; Short</option>
+            <option value="long">Long Only</option>
+            <option value="short">Short Only</option>
+          </select>
+          <select id="filterOutcome">
+            <option value="ALL">All Outcomes</option>
+            <option value="WIN">Winners</option>
+            <option value="LOSS">Losers</option>
+            <option value="OPEN">Open</option>
+          </select>
+        </div>
+      </div>
+      <div class="journal-columns" id="journalColumns">
+        <section class="journal-market" data-market-class="equity_index" aria-labelledby="journalEquities">
+          <h3 id="journalEquities">Equities</h3>
+        </section>
+        <section class="journal-market" data-market-class="metals" aria-labelledby="journalCommodities">
+          <h3 id="journalCommodities">Commodities</h3>
+        </section>
+        <section class="journal-market" data-market-class="crypto" aria-labelledby="journalCrypto">
+          <h3 id="journalCrypto">Crypto</h3>
+        </section>
+      </div>
+      <template id="journalTableTemplate">
+        <div class="table-scroll journal-scroll" tabindex="0" role="region">
+          <table class="journal-table">
+            <thead>
+              <tr>
+                <th scope="col">Market / ET</th>
+                <th scope="col">Setup</th>
+                <th scope="col">Prices</th>
+                <th scope="col">Result</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </template>
+    </section>
+
+    <section class="panel">
+      <div class="panel-header">
+        <h2>Execution &amp; Signal Audit Logs</h2>
+        <div class="filters">
+          <select id="filterLogLevel">
+            <option value="ALL">All Events</option>
+            <option value="open">Opens</option>
+            <option value="win">Wins / Partials</option>
+            <option value="loss">Stops / Losses</option>
+            <option value="skip">Skipped Signals</option>
+            <option value="info">System</option>
+          </select>
+          <button class="btn-xs" id="clearLogsBtn">Clear Logs</button>
+        </div>
+      </div>
+      <div class="log-console" id="logConsole"></div>
+    </section>
+  </div>
+
+  <script src="../shared/config.js"></script>
+  <script src="../shared/time-sessions.js"></script>
+  <script src="../strategy/shadow-trader.js"></script>
+  <script src="journal.js"></script>
+</body>
+</html>

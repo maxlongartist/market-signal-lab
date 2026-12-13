@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Vest NQ Scalper Pro</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="title-wrap">
+        <div class="logo-dot"></div>
+        <div>
+          <h1>VEST SCALPER PRO v2.6.0</h1>
+          <div class="subtitle">Split Indices/Crypto/Gold &bull; 15m–1h Swings &bull; SMT + VP</div>
+        </div>
+      </div>
+      <label class="switch" title="Enable / Pause Extension">
+        <input type="checkbox" id="enabled" />
+        <span class="slider"></span>
+      </label>
+    </header>
+
+    <section class="status-banner" id="statusBanner">
+      <div class="status-left">
+        <span class="status-pill" id="statusPill">STANDBY</span>
+        <span class="status-meta" id="statusMeta">Open next.vestmarkets.com/trade</span>
+      </div>
+      <button class="btn-mini" id="recalibrateBtn" title="Force chart axis sync">⟳ Sync</button>
+    </section>
+
+    <section class="card">
+      <div class="card-title">Signal Filter & Strategy Playbooks</div>
+
+      <div class="field-row">
+        <label for="minGrade">Minimum Signal Grade</label>
+        <select id="minGrade">
+          <option value="A+">A+ Sniper Only (85+)</option>
+          <option value="A">A &amp; A+ High Conviction (75+)</option>
+          <option value="B+">B+ &amp; Above — Balanced (65+)</option>
+          <option value="B">B &amp; Above — Active Scalper (55+)</option>
+        </select>
+      </div>
+
+      <div class="field-row">
+        <label for="orbMinutes">NY Opening Range Window</label>
+        <select id="orbMinutes">
+          <option value="5">5-Min ORB (09:30–09:35 ET)</option>
+          <option value="15">15-Min ORB (09:30–09:45 ET)</option>
+        </select>
+      </div>
+
+      <div class="field-row">
+        <label for="vwapAnchor">VWAP Session Anchor</label>
+        <select id="vwapAnchor">
+          <option value="auto">Auto (Globex Futures / UTC Crypto)</option>
+          <option value="globex">Globex 24h (18:00 ET)</option>
+          <option value="utc_day">Crypto UTC Daily (00:00 UTC)</option>
+          <option value="rth">NY Cash Open RTH (09:30 ET)</option>
+        </select>
+      </div>
+
+      <div class="field-row">
+        <label for="renderMode">Chart Render Engine</label>
+        <select id="renderMode">
+          <option value="auto">Auto (Canvas + TV Fallback)</option>
+          <option value="canvas">Precision Canvas Overlay Only</option>
+          <option value="tv-native">Native TradingView Shapes Only</option>
+        </select>
+      </div>
+
+      <div class="checks-grid">
+        <label class="chk"><input type="checkbox" id="pbSmtSweep" /> <span>Cross-Asset SMT ⚡</span></label>
+        <label class="chk"><input type="checkbox" id="pbVpReclaim" /> <span>Vol Profile 80% / POC</span></label>
+        <label class="chk"><input type="checkbox" id="pbVolSqueeze" /> <span>Crypto Vol Squeeze</span></label>
+        <label class="chk"><input type="checkbox" id="pbSweepFvg" /> <span>Sweep + MSS + FVG</span></label>
+        <label class="chk"><input type="checkbox" id="pbNyOrb" /> <span>Indices/COMEX ORB</span></label>
+        <label class="chk"><input type="checkbox" id="pbVwapPb" /> <span>HTF VWAP Pullback</span></label>
+        <label class="chk"><input type="checkbox" id="pbExtreme" /> <span>VWAP ±2σ Reversion</span></label>
+        <label class="chk"><input type="checkbox" id="pbElliott" /> <span>Elliott Wave 3 breakout</span></label>
+        <label class="chk"><input type="checkbox" id="requireKeyLocation" /> <span>Key Location Only</span></label>
+        <label class="chk"><input type="checkbox" id="avoidLunchChop" /> <span>Penalize Lunch Chop</span></label>
+        <label class="chk"><input type="checkbox" id="showFormingPreview" /> <span>Show Forming Preview</span></label>
+        <label class="chk"><input type="checkbox" id="onlySupportedAssets" /> <span>6 Core Markets Only</span></label>
+        <label class="chk"><input type="checkbox" id="soundEnabled" /> <span>Audio Signal Chimes</span></label>
+      </div>
+      <div class="market-links">
+        <a href="https://next.vestmarkets.com/trade/NQ-PERP" target="_blank">NQ</a>
+        <a href="https://next.vestmarkets.com/trade/ES-PERP" target="_blank">ES</a>
+        <a href="https://next.vestmarkets.com/trade/GC-PERP" target="_blank">GC</a>
+        <a href="https://next.vestmarkets.com/trade/BTC-PERP" target="_blank">BTC</a>
+        <a href="https://next.vestmarkets.com/trade/ETH-PERP" target="_blank">ETH</a>
+        <a href="https://next.vestmarkets.com/trade/SI-PERP" target="_blank">SI</a>
+        <a href="https://next.vestmarkets.com/trade/SOL-PERP" target="_blank">SOL</a>
+        <a href="https://next.vestmarkets.com/trade/HYPE-PERP" target="_blank">HYPE</a>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="card-title">Vest Markets Prop Risk Sizer</div>
+      <div class="grid-2">
+        <div class="input-box">
+          <label for="accountSize">Account Size ($)</label>
+          <input type="number" id="accountSize" step="5000" min="1000" />
+        </div>
+        <div class="input-box">
+          <label for="riskPerTradePct">Risk / Trade (%)</label>
+          <input type="number" id="riskPerTradePct" step="0.1" min="0.1" max="5" />
+        </div>
+        <div class="input-box">
+          <label for="dailyLossLimitPct">Vest DLL (%)</label>
+          <input type="number" id="dailyLossLimitPct" step="0.5" min="1" max="10" />
+        </div>
+        <div class="input-box">
+          <label for="maxStopPoints">Max NQ Intraday Stop</label>
+          <input type="number" id="maxStopPoints" step="10" min="15" max="300" />
+        </div>
+      </div>
+      <div class="risk-summary" id="riskSummary">Risk: $250/trade • DLL Buffer: 6 trades</div>
+    </section>
+
+    <section class="card">
+      <div class="card-title">Shadow Paper-Trading &amp; Journal</div>
+      <div class="checks-grid">
+        <label class="chk"><input type="checkbox" id="shadowEnabled" /> <span>Auto Shadow Trades</span></label>
+        <label class="chk"><input type="checkbox" id="shadowUseAssetSlip" /> <span>Auto Asset Slippage</span></label>
+        <label class="chk"><input type="checkbox" id="shadowAllowFlip" /> <span>Allow A+ Reversal Flip</span></label>
+      </div>
+      <div class="field-row"><label for="shadowRiskCap">Paper risk cap per trade (%)</label><input id="shadowRiskCap" type="number" min="0.01" max="100" step="0.01"></div>
+      <div class="field-row"><label for="shadowSlots">Max open paper trades (all markets)</label><input id="shadowSlots" type="number" min="1" max="8" step="1"></div>
+      <fieldset class="scan-settings"><legend>Background shadow markets · 5m</legend>
+          <div>Equities · ES, NQ<br>Commodities · GC, SI<br>Crypto · BTC, ETH, HYPE, SOL</div><small id="scanStatus"></small>
+      </fieldset>
+      <div class="field-row">
+        <label for="shadowMinGrade">Min Shadow Grade</label>
+        <select id="shadowMinGrade">
+          <option value="A+">A+ Only (85+)</option>
+          <option value="A">A &amp; A+ (75+)</option>
+          <option value="B+">B+ &amp; Higher (65+)</option>
+          <option value="B">B &amp; Higher (55+)</option>
+        </select>
+      </div>
+      <div class="field-row">
+        <label for="shadowScaleMode">Exit / Scale-Out Rule</label>
+        <select id="shadowScaleMode">
+          <option value="partial_be">50% @ TP1 (1.5R) + BE Trail</option>
+          <option value="tp1_full">100% @ TP1 (1.5R)</option>
+          <option value="tp2_full">100% @ TP2 (2.8R)</option>
+        </select>
+      </div>
+      <div class="grid-2">
+        <div class="input-box">
+          <label for="shadowSlippage">Slippage (NQ pts)</label>
+          <input type="number" id="shadowSlippage" step="0.25" min="0" max="5" />
+        </div>
+        <div class="input-box">
+          <label for="shadowFeeBps">Fee (bps / side)</label>
+          <input type="number" id="shadowFeeBps" step="0.5" min="0" max="20" />
+        </div>
+      </div>
+      <div class="risk-summary" id="shadowSummaryBox">Shadow Journal: 0 trades logged</div>
+      <div class="actions">
+        <button class="btn-secondary" id="popupReplayBtn">▶ Replay Chart</button>
+        <button class="btn-primary" id="openJournalBtn">📓 Open Journal &amp; Logs</button>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="card-title">On-Chart Visual Layers</div>
+      <div class="checks-grid">
+        <label class="chk"><input type="checkbox" id="layerSignals" /> <span>Buy/Sell Signals</span></label>
+        <label class="chk"><input type="checkbox" id="layerTradeBoxes" /> <span>SL / TP R:R Box</span></label>
+        <label class="chk"><input type="checkbox" id="layerVp" /> <span>Vol Profile VAH/POC/VAL</span></label>
+        <label class="chk"><input type="checkbox" id="layerSmt" /> <span>SMT Beacons ⚡</span></label>
+        <label class="chk"><input type="checkbox" id="layerSqueeze" /> <span>Crypto Squeeze Coil</span></label>
+        <label class="chk"><input type="checkbox" id="layerFvg" /> <span>Fair Value Gaps</span></label>
+        <label class="chk"><input type="checkbox" id="layerOb" /> <span>Order Blocks</span></label>
+        <label class="chk"><input type="checkbox" id="layerOrb" /> <span>Indices/COMEX ORB</span></label>
+        <label class="chk"><input type="checkbox" id="layerFib" /> <span>Fibonacci retracements</span></label>
+        <label class="chk"><input type="checkbox" id="layerVwap" /> <span>VWAP ±1σ/2σ</span></label>
+        <label class="chk"><input type="checkbox" id="layerEma" /> <span>EMA 9/21 Ribbon</span></label>
+        <label class="chk"><input type="checkbox" id="layerLiq" /> <span>PDH / Session Liq</span></label>
+      </div>
+    </section>
+
+    <footer class="actions">
+      <button class="btn-secondary" id="resetBtn">Reset Defaults</button>
+      <a class="btn-primary" id="openVestBtn" href="https://next.vestmarkets.com/trade/NQ-PERP" target="_blank">Open Vest NQ ↗</a>
+    </footer>
+  </div>
+
+  <script src="../shared/config.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>

@@ -1,0 +1,207 @@
+* {
+  box-sizing: border-box;
+}
+body {
+  width: 560px;
+  margin: 0 auto;
+  background: #0c131b;
+  color: #eef4f7;
+  font: 13px/1.45 system-ui;
+  padding: 17px 18px;
+  color-scheme: dark;
+}
+header,
+.line,
+.exposure {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+h1,
+h2,
+p {
+  margin: 0;
+}
+h1 {
+  font-size: 22px;
+  letter-spacing: -0.65px;
+}
+h2 {
+  font-size: 15px;
+}
+small,
+#coverage,
+#method {
+  font-size: 11px;
+  color: #99b1bf;
+}
+header small {
+  color: #71d7c9;
+  font-weight: 650;
+  letter-spacing: 1px;
+  font-size: 10px;
+}
+button,
+select {
+  font: 600 12px system-ui;
+  padding: 6px 10px;
+  background: #1a2a38;
+  color: #e4f1f5;
+  border: 1px solid #334858;
+  border-radius: 6px;
+  cursor: pointer;
+}
+section {
+  background: #121f2b;
+  border-radius: 10px;
+  padding: 12px 14px;
+  margin: 14px 0 16px;
+  border: 1px solid #263947;
+}
+.exposure {
+  margin-top: 11px;
+  font-size: 17px;
+  font-weight: 680;
+  font-variant-numeric: tabular-nums;
+}
+.long {
+  color: #66e1c4;
+}
+.short,
+#error {
+  color: #ff9cae;
+}
+.bar {
+  height: 5px;
+  margin: 7px 0;
+  border-radius: 6px;
+  background: #ef899e;
+  overflow: hidden;
+}
+.bar div {
+  height: 100%;
+  background: #4bd9b4;
+}
+#coverage {
+  margin: 3px 0 10px;
+}
+#summary p,
+#error:not(:empty) {
+  margin-top: 7px;
+  font-size: 12px;
+}
+.grid {
+  display: grid;
+  grid-template-columns: 1.7fr 0.8fr 0.82fr 0.9fr 1.2fr;
+  gap: 5px;
+  align-items: center;
+  text-align: right;
+  font:
+    12px ui-monospace,
+    monospace;
+}
+.grid > :first-child {
+  text-align: left;
+}
+.head {
+  color: #90aabc;
+  font: 600 10px system-ui;
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+}
+details {
+  border-top: 1px solid #253340;
+}
+summary {
+  cursor: pointer;
+  padding: 9px 0;
+}
+details[open] summary {
+  color: #7ce6da;
+}
+details p {
+  padding-bottom: 9px;
+  color: #afc2cd;
+}
+#table > .head {
+  padding: 5px 0;
+}
+a {
+  color: #8cd7ff;
+  text-decoration: none;
+}
+.position {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 4px 0;
+  font:
+    11px ui-monospace,
+    monospace;
+}
+.wallet {
+  padding: 4px 8px 9px;
+  background: #111e29;
+  overflow-wrap: anywhere;
+}
+.wallet p {
+  font-size: 11px;
+  margin-top: 5px;
+}
+
+label {
+  display: flex;
+  gap: 5px;
+  align-items: center;
+  margin-top: 10px;
+  font-size: 12px;
+}
+input {
+  accent-color: #62ddc4;
+}
+#progress {
+  color: #98afbf;
+  font-size: 11px;
+  margin: 4px 0 10px 22px;
+}
+.levels {
+  display: grid;
+  grid-column: 1 / -1;
+  grid-template-columns: 1fr 1.35fr 1fr;
+  gap: 6px;
+  text-align: left;
+  color: #9db6c8;
+  font: 11px/1.45 system-ui;
+  overflow-wrap: anywhere;
+}
+.levels strong { color: #e6f0f7; font: 11px ui-monospace, monospace; }
+.levels span:nth-child(2) strong { color: #ffce8a; }
+.levels span:last-child { text-align: right; }
+summary .levels { background: #14232f; border-radius: 5px; padding: 4px 7px; }
+.position { display: grid; grid-template-columns: 1fr auto; gap: 3px; border-top: 1px solid #253340; }
+.note { color: #9db6c8; font-size: 11px; margin: 8px 0; }
+.excluded { grid-column: 1 / -1; color: #ffce8a; text-align: left; }
+
+#screening { font-size: 11px; color: #afc2cd; }
+#screening summary { padding: 5px 0 8px; color: #8cd7ff; }
+#screening p { padding-bottom: 4px; }
+.walletMeta { grid-column: 1 / -1; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; color:#afc2cd; font: 11px system-ui; }
+.tier { background: #253340; padding: 2px 6px; border-radius: 4px; font-weight: 650; }
+.Elite { color: #73e8d3; background: #163738; }
+.Proven { color: #8cd7ff; }
+.Watchlist { color: #ffce8a; }
+.change { margin-left: auto; color: #f4d5a1; }
+.verdict { font-weight: 600; color: #d0e6f2; }
+
+#tierCounts {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+  margin-bottom: 8px;
+  color: #afc2cd;
+  font-size: 11px;
+}
+#tierCounts strong { color: #eef4f7; font-size: 12px; }
+#tierCounts, #auditReasons { font-variant-numeric: tabular-nums; }
+#auditReasons p { font-size: 11px; text-wrap: pretty; }

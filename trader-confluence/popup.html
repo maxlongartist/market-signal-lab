@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Hyperliquid Trader Confluence</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <header>
+      <div>
+        <small>HYPERLIQUID　/　PERPETUALS</small>
+        <h1>Trader confluence</h1>
+      </div>
+      <button id="sync">Refresh</button>
+    </header>
+    <div id="error" role="status"></div>
+    <section>
+      <div class="line">
+        <select aria-label="Hyperliquid market" id="market"></select
+        ><small id="time"></small>
+      </div>
+      <div id="summary"></div>
+    </section>
+    <div class="line">
+      <h2>Directional screen · 26 weeks</h2>
+      <small id="dates"></small>
+    </div>
+    <div id="coverage"></div>
+    <div id="tierCounts" aria-label="Tracked wallets by tier"></div>
+    <details id="screening">
+      <summary id="auditSummary"></summary>
+      <div id="auditReasons"></div>
+    </details>
+    <p class="note">Sorted by market P&amp;L after fees per $10,000 traded (bp). Five closing orders required. Smaller samples follow by overall score.</p>
+    <div id="table"></div>
+    <p class="note">Stop loss shows visible reduce-only triggers, which may cover only part of a position. None visible can include private or external stops. Liquidation estimates can change with margin.</p>
+    <label
+      ><input type="checkbox" id="wide" /> Expand daily scan to every wallet passing the initial
+      filters</label
+    >
+    <p id="progress"></p>
+    <details id="method">
+      <summary>How the ranking works</summary>
+      <p>
+        The starter shortlist combines the top 32 wallets by monthly and lifetime profit and ROI, plus up to
+        120 lifetime profit leaders with positive day, week and month results and earlier profits. The
+        expanded scan checks all wallets passing the following filters. Minimum account value is $10k and monthly volume starts at $50k. Higher tiers require more equity and monthly volume. Lifetime P&amp;L must be positive.
+      </p>
+      <p>
+        Up to 50 profitable primary wallets qualify for the highest tier they meet.
+        Percentile weights are 40% annualized Sharpe, 30% lower drawdown and 20% compounded return.
+        Four or more profitable rolling months out of six earn 10 extra points.
+        Market results use up to 2,000 latest fills within the ranking window. They exclude funding
+        and open P&amp;L. The sample may cover only part of the period. Orders can include partial exits.
+      </p>
+      <p>
+        Estimates use 13 two-week returns with zero risk-free rate, interpolating interval boundaries.
+        P&amp;L changes are divided by starting equity plus half the implied net flows. Drawdown uses
+        sampled returns and can miss intraperiod losses. Missing spans over 15 days, equity below $10k,
+        flows larger than starting interval equity, fewer than seven active periods or negative or zero net
+        performance disqualify a wallet.
+      </p>
+      <p>
+        Admission checks public subaccounts, staking, spot and perps plus up to 2,000 recent fills.
+        We skip wallets with fewer than 20 perp fills, repeated paired perp trades and mostly passive two-sided trading
+        (≥80% maker volume and ≥80% matched turnover). Each book refresh excludes opposing index
+        or same-asset legs, spot or staked holdings covering ≥25% of a short, and books with ≥25%
+        of gross exposure on each side. Staking and subaccount discovery are sampled at admission. Linked spot and core perp
+        positions are checked for offsets and never receive extra votes.
+      </p>
+      <p>
+        Elite gets 3 points, Proven 2 and Watchlist 1. The bar shows weighted points. Changes compare consecutive fresh snapshots. At least three active wallets are needed for consensus.
+        Counts use rolling snapshots and exclude incomplete or expired books. These screens can
+        miss external, historical or unrelated-wallet hedges and can exclude directional traders.
+      </p>
+    </details>
+    <script src="model.js"></script>
+    <script src="popup.js"></script>
+  </body>
+</html>

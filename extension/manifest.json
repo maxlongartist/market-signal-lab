@@ -1,0 +1,66 @@
+{
+  "manifest_version": 3,
+  "name": "Vest Scalper Pro — Split Swing & SMT Signals",
+  "version": "2.6.0",
+  "description": "v2.0 Split Strategy Packs (Indices NQ↔ES SMT + Volume Profile, COMEX Gold, Crypto BTC-Leader + Volatility Squeeze + Funding) tuned for 15m–1h high-conviction swings on Vest Markets.",
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "action": {
+    "default_title": "Vest NQ Scalper Pro",
+    "default_popup": "src/popup/popup.html",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "permissions": [
+    "storage",
+    "unlimitedStorage",
+    "alarms",
+    "tabs",
+    "activeTab",
+    "scripting"
+  ],
+  "host_permissions": [
+    "https://*.vestmarkets.com/*",
+    "https://vestmarkets.com/*",
+    "https://*.vest.exchange/*"
+  ],
+  "background": {
+    "service_worker": "src/background/service-worker.js"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://*.vestmarkets.com/*",
+        "https://vestmarkets.com/*",
+        "https://*.vest.exchange/*"
+      ],
+      "js": [
+        "dist/main-bundle.js"
+      ],
+      "run_at": "document_start",
+      "all_frames": true,
+      "match_origin_as_fallback": true,
+      "world": "MAIN"
+    },
+    {
+      "matches": [
+        "https://*.vestmarkets.com/*",
+        "https://vestmarkets.com/*",
+        "https://*.vest.exchange/*"
+      ],
+      "js": [
+        "dist/isolated-bundle.js"
+      ],
+      "run_at": "document_start",
+      "all_frames": true,
+      "match_origin_as_fallback": true,
+      "world": "ISOLATED"
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "manifest_version": 3,
+  "version": "1.4.1",
+  "name": "Hyperliquid Trader Confluence",
+  "description": "Six-month wallet rankings and public perpetual positioning for Vest and Lighter charts.",
+  "permissions": ["storage", "alarms", "activeTab"],
+  "host_permissions": ["https://api.hyperliquid.xyz/*", "https://stats-data.hyperliquid.xyz/*"],
+  "background": { "service_worker": "worker.js" },
+  "action": { "default_title": "Trader Confluence", "default_popup": "popup.html" },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://*.vestmarkets.com/*",
+        "https://*.vest.exchange/*",
+        "https://app.lighter.xyz/*",
+        "https://robinhoodchain.lighter.xyz/*"
+      ],
+      "js": ["model.js", "chart.js"]
+    }
+  ]
+}
